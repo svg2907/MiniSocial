@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6658e8">
+    <title>Connect - Mini Social</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="/" class="brand">MiniSocial<span>.</span></a>
+    <div id="navUser" class="nav-user hidden">
+        <span id="navUsername"></span>
+        <button id="logoutBtn" class="btn btn-outline">Logout</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section id="authView" class="auth-layout">
+        <div class="hero">
+            <div class="hero-tag">YOUR COMMUNITY, YOUR SPACE</div>
+            <h1>Share moments.<br><span>Build connections.</span></h1>
+            <p>Connect with people, share your thoughts and discover what's happening around you.</p>
+            <div class="hero-decoration">✳</div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button class="tab active" data-auth="login">Login</button>
+                <button class="tab" data-auth="register">Register</button>
+            </div>
+
+            <h2 id="authTitle">Welcome back!</h2>
+            <p class="muted" id="authSubtitle">Log in to continue your journey.</p>
+
+            <form id="authForm">
+                <label id="usernameLabel" class="hidden">
+                    Username
+                    <input id="username" type="text" minlength="3" maxlength="20">
+                </label>
+
+                <label>
+                    Email address
+                    <input id="email" type="email" required maxlength="254"
+                           placeholder="you@example.com">
+                </label>
+
+                <label>
+                    Password
+                    <input id="password" type="password" required
+                           minlength="8" maxlength="128"
+                           placeholder="Minimum 8 characters">
+                </label>
+
+                <button class="btn btn-primary full" type="submit" id="authSubmit">
+                    Login
+                </button>
+            </form>
+
+            <p id="authMessage" class="message" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <section id="appView" class="app-layout hidden">
+
+        <aside class="sidebar">
+            <div class="side-heading">MENU</div>
+            <button class="side-link active" id="homeBtn">⌂ &nbsp; Home Feed</button>
+            <button class="side-link" id="followingBtn">♡  &nbsp; Following</button>
+            <button class="side-link" id="profileBtn">◉ &nbsp; My Profile</button>
+
+            <div class="sidebar-note">
+                <span>✳</span>
+                <h3>Stay connected.</h3>
+                <p>Share your ideas and discover new perspectives.</p>
+            </div>
+        </aside>
+
+        <section class="feed-section">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">YOUR COMMUNITY</p>
+                    <h1 id="feedTitle">Home Feed</h1>
+                </div>
+                <button id="refreshBtn" class="btn btn-outline">↻ Refresh</button>
+            </div>
+
+            <form id="postForm" class="composer">
+                <div class="composer-header">
+                    <div class="avatar" id="composerAvatar">U</div>
+                    <span>Share something with your community</span>
+                </div>
+
+                <textarea id="postContent" maxlength="2000"
+                    placeholder="What's on your mind?" required></textarea>
+
+                <input id="postImage" type="url"
+                    placeholder="Optional image URL (https://...)">
+
+                <div class="composer-footer">
+                    <span class="muted">Maximum 2,000 characters</span>
+                    <button class="btn btn-primary" type="submit">＋‹ Create Post</button>
+                </div>
+                <p id="postMessage" class="message" aria-live="polite"></p>
+            </form>
+
+            <div id="feed" class="feed-list"></div>
+        </section>
+
+        <aside class="rightbar">
+            <div class="widget">
+                <p class="eyebrow">DISCOVER PEOPLE</p>
+                <h3>Find your community</h3>
+                <input id="searchInput" placeholder="Search username...">
+                <div id="searchResults"></div>
+            </div>
+
+            <div class="widget tips">
+                <span>✳</span>
+                <h3>Make meaningful connections.</h3>
+                <p>Follow people whose ideas inspire you.</p>
+            </div>
+        </aside>
+    </section>
+
+    <section id="profileView" class="profile-view hidden">
+    <button id="backBtn" class="btn btn-outline">← Back to Feed</button>
+    <div id="profileContent"></div>
+</section>
+
+</main>
+
+</body>
+</html>
